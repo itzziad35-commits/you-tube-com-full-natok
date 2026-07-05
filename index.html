@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="অন্ধকারের আলো — সেরা বাংলা নাটক। এখনই বিনামূল্যে দেখুন।"/>
+<meta name="theme-color" content="#0D0910"/>
+<title>পুরো নাটক দেখতে ক্লিক করুন</title>
+<link rel="dns-prefetch" href="//typicallyuncovernull.com"/>
+<style>
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:#0D0910;color:#EDE5D8;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ── VARIABLES ── */
+:root{
+  --red:#C8192E;--red2:#8C1120;
+  --gold:#C9A32A;
+  --bg:#0D0910;--card:#18131E;--card2:#211A2B;
+  --border:rgba(255,255,255,.08);
+  --muted:#7A7070;
+}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 1.1rem;
+  background:rgba(13,9,16,.9);
+  border-bottom:1px solid rgba(200,25,46,.2);
+  /* no backdrop-filter — faster on mobile */
+}
+.nav-logo{
+  font-size:1rem;font-weight:700;color:var(--gold);
+  letter-spacing:.02em;
+}
+.nav-logo span{color:var(--red)}
+.nav-cta{
+  display:flex;align-items:center;gap:.35rem;
+  background:var(--red);color:#fff;
+  font-size:.78rem;font-weight:700;
+  padding:.38rem .9rem;border-radius:5px;
+  letter-spacing:.03em;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:5.5rem 1.2rem 3rem;
+  position:relative;overflow:hidden;
+}
+/* bg — CSS only, no image requests */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,#2E0812 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(200,25,46,.08),transparent 55%),
+    var(--bg);
+  z-index:0;
+}
+/* curtain lines */
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:
+    linear-gradient(rgba(201,163,42,.08) 0,rgba(201,163,42,.08) 1px,transparent 1px) 0 0 / 100% 60px,
+    linear-gradient(90deg,rgba(201,163,42,.04) 0,rgba(201,163,42,.04) 1px,transparent 1px) 0 0 / 80px 100%;
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:480px;margin:0 auto}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(201,163,42,.3);
+  padding:.26rem .85rem;border-radius:999px;margin-bottom:1.4rem;
+}
+.hero-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+.hero-h{
+  font-size:clamp(2.6rem,14vw,5rem);
+  font-weight:900;line-height:1.05;color:#fff;
+  letter-spacing:-.03em;margin-bottom:.4rem;
+  text-shadow:0 4px 30px rgba(0,0,0,.8);
+}
+.hero-h em{
+  display:block;color:var(--red);font-style:normal;
+  font-size:1.18em;
+}
+.hero-sub{
+  font-size:.9rem;color:var(--muted);
+  margin:.9rem auto 2.2rem;max-width:300px;line-height:1.7;
+}
+
+/* CTA buttons */
+.hero-btns{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.4rem}
+.btn-watch{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  background:var(--red);color:#fff;
+  font-size:.97rem;font-weight:700;
+  padding:.88rem 1.5rem;border-radius:7px;border:none;cursor:pointer;
+  letter-spacing:.04em;
+  box-shadow:0 4px 20px rgba(200,25,46,.45);
+  /* transform on tap feels snappy */
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s,box-shadow .12s;
+}
+.btn-watch:active{transform:scale(.97);box-shadow:0 2px 10px rgba(200,25,46,.3)}
+.btn-info{
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);color:var(--muted);
+  font-size:.88rem;font-weight:500;
+  padding:.78rem 1.5rem;border-radius:7px;
+  border:1px solid var(--border);
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* stats row */
+.stats{
+  display:flex;justify-content:center;gap:0;
+  border:1px solid var(--border);border-radius:8px;overflow:hidden;
+}
+.stat{
+  flex:1;padding:.55rem .4rem;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none}
+.stat-v{font-size:.95rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-l{font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.18rem}
+
+/* ── SECTION ── */
+.sec{padding:3rem 1.2rem}
+.sec-lbl{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.5rem}
+.sec-h{font-size:clamp(1.4rem,6vw,2rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:.9rem;letter-spacing:-.02em}
+
+/* ── SYNOPSIS ── */
+.syn-bg{background:var(--card);border-block:1px solid var(--border)}
+.poster{
+  width:100%;aspect-ratio:16/7;
+  background:linear-gradient(135deg,#2E0812,#0E0510);
+  border:1px solid rgba(201,163,42,.15);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.2rem;position:relative;overflow:hidden;
+  font-size:3.5rem;opacity:.4;
+}
+.poster::after{
+  content:'HD';position:absolute;top:.5rem;right:.5rem;
+  background:var(--gold);color:#000;font-size:.48rem;font-weight:700;
+  padding:.14rem .4rem;border-radius:2px;letter-spacing:.08em;opacity:1;
+}
+.syn-p{color:var(--muted);font-size:.88rem;margin-bottom:.75rem;line-height:1.75}
+.meta-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:.6rem .3rem;
+  margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border);
+}
+.meta-k{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700;display:block;margin-bottom:.15rem}
+.meta-v{font-size:.85rem;color:#fff;font-weight:600}
+
+/* ── CAST ── */
+.cast-bg{background:var(--card2);border-bottom:1px solid var(--border)}
+.cast-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.7rem;margin-top:1.4rem;
+}
+.cc{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:.9rem .6rem;text-align:center;
+}
+.cc-av{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,#3A0812,#1A0B1E);
+  margin:0 auto .6rem;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;border:1.5px solid rgba(201,163,42,.2);
+}
+.cc-name{font-size:.72rem;font-weight:700;color:#fff;margin-bottom:.15rem;line-height:1.2}
+.cc-role{font-size:.6rem;color:var(--gold)}
+
+/* ── EPISODES ── */
+.ep-bg{background:var(--card);border-block:1px solid var(--border)}
+.ep-list{display:flex;flex-direction:column;gap:.5rem;margin-top:1.2rem}
+.ep{
+  display:flex;align-items:center;gap:.9rem;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:.85rem 1rem;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .15s;
+}
+.ep:active{border-color:rgba(200,25,46,.4)}
+.ep-n{font-size:1.3rem;font-weight:700;color:rgba(201,163,42,.2);min-width:2rem;line-height:1}
+.ep-inf{flex:1}
+.ep-t{font-size:.88rem;font-weight:700;color:#fff;line-height:1.2}
+.ep-d{font-size:.7rem;color:var(--muted);margin-top:.1rem}
+.ep-dur{font-size:.65rem;color:var(--muted);white-space:nowrap}
+
+/* ── FINAL CTA ── */
+.final{
+  background:var(--card2);text-align:center;
+  padding:3.5rem 1.2rem;border-top:1px solid var(--border);
+}
+.final p{color:var(--muted);font-size:.88rem;margin:.6rem auto 1.8rem;max-width:280px;line-height:1.7}
+
+/* ── FOOTER ── */
+.ad-bar{
+  background:rgba(0,0,0,.4);text-align:center;padding:.7rem;
+  font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(201,163,42,.3);border-top:1px solid var(--border);
+}
+footer{background:#080610;padding:1.5rem 1.2rem;text-align:center}
+.foot-logo{font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:.35rem}
+footer p{font-size:.68rem;color:var(--muted)}
+
+/* ── FLOATING BTN ── */
+.float{
+  position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);
+  z-index:190;
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--red);color:#fff;
+  font-size:.88rem;font-weight:700;
+  padding:.78rem 1.6rem;border-radius:6px;
+  white-space:nowrap;
+  box-shadow:0 4px 20px rgba(200,25,46,.5);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s,box-shadow .12s;
+  border:none;cursor:pointer;
+}
+.float:active{transform:translateX(-50%) scale(.96)}
+.float-ic{width:22px;height:22px;border-radius:4px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
+
+/* ══ POPUP ══ */
+#rp{
+  display:none;position:fixed;inset:0;z-index:9999;
+  align-items:center;justify-content:center;padding:1rem;
+  background:rgba(8,6,10,.96);
+}
+#rp.on{display:flex}
+.rp-wrap{width:100%;max-width:370px;animation:rpIn .3s ease both}
+@keyframes rpIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* top red line */
+.rp-line{height:3px;background:var(--red);border-radius:2px 2px 0 0}
+
+/* card */
+.rp-card{
+  background:#fff;border:1px solid #ddd;border-top:none;
+  border-radius:0 0 12px 12px;overflow:hidden;
+}
+
+/* header */
+.rp-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 1.1rem;background:#111;border-bottom:1px solid rgba(200,25,46,.3);
+}
+.rp-brand{display:flex;align-items:center;gap:.45rem}
+.rp-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 7px var(--red)}
+.rp-bname{font-size:.82rem;font-weight:700;color:#fff}
+.rp-live{display:flex;align-items:center;gap:.38rem;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.rp-ldot{width:5px;height:5px;border-radius:50%;background:#22D45A;box-shadow:0 0 5px #22D45A;animation:ldBl 1.3s ease-in-out infinite}
+@keyframes ldBl{0%,100%{opacity:1}50%{opacity:.1}}
+
+/* show row */
+.rp-show{
+  display:flex;align-items:center;gap:.85rem;
+  padding:.9rem 1.1rem;border-bottom:1px solid #eee;
+  background:#f9f7f4;
+}
+.rp-thumb{
+  width:42px;height:58px;border-radius:5px;flex-shrink:0;
+  background:#111;border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  position:relative;
+}
+.rp-thumb::after{content:'HD';position:absolute;bottom:2px;right:2px;background:var(--gold);color:#000;font-size:.4rem;font-weight:700;padding:1px 3px}
+.rp-tag{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.2rem;font-weight:700}
+.rp-title{font-size:.92rem;font-weight:700;color:#111;margin-bottom:.15rem;line-height:1.2}
+.rp-meta{font-size:.62rem;color:#888}
+
+/* progress */
+.rp-prog{padding:.85rem 1.1rem .7rem;background:#fff}
+.rp-prow{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:.38rem}
+.rp-pnum{font-size:1.8rem;font-weight:900;color:var(--red);line-height:1}
+.rp-psym{font-size:.9rem;font-weight:700;color:var(--red)}
+.rp-pmsg{font-size:.68rem;color:#888;text-align:right;line-height:1.4;max-width:150px}
+.rp-track{height:7px;background:#eee;border-radius:3px;overflow:hidden;margin-bottom:.75rem;position:relative}
+.rp-fill{position:absolute;inset-block:0;left:0;width:0%;background:linear-gradient(90deg,var(--red2),var(--red));border-radius:3px;transition:width .8s linear}
+.rp-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shim 1.4s linear infinite}
+@keyframes shim{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+
+/* steps */
+.rp-steps{display:flex;align-items:center;margin-bottom:0}
+.rs{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.rs-node{
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid #ddd;background:#f5f5f5;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.54rem;color:#bbb;transition:all .3s;
+}
+.rs.done .rs-node{border-color:var(--gold);background:rgba(201,163,42,.12);color:var(--gold2)}
+.rs.now .rs-node{border-color:var(--red);background:rgba(200,25,46,.08);color:var(--red);animation:snP 1.1s ease infinite}
+@keyframes snP{0%,100%{box-shadow:0 0 3px rgba(200,25,46,.2)}50%{box-shadow:0 0 10px rgba(200,25,46,.55)}}
+.rs-lbl{font-size:.46rem;color:#aaa;text-align:center;line-height:1.3}
+.rs.done .rs-lbl{color:var(--gold2)}
+.rs.now .rs-lbl{color:var(--red)}
+.rs-line{flex:1;height:1.5px;background:#e5e5e5;margin-bottom:18px;transition:background .3s}
+.rs-line.done{background:var(--gold)}
+
+/* CTA */
+.rp-cta{padding:.25rem 1.1rem 1rem;background:#fff}
+.rp-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;padding:.88rem 1.1rem;
+  background:#111;color:#fff;
+  font-size:.9rem;font-weight:700;
+  border:none;border-radius:7px;cursor:pointer;letter-spacing:.04em;
+  margin-bottom:.55rem;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .12s,transform .1s;
+}
+.rp-btn:active{background:var(--red);transform:scale(.98)}
+.rp-btn-ic{width:26px;height:26px;background:var(--red);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+.rp-note{text-align:center;font-size:.56rem;color:#aaa;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo"><span>নাটক</span>মঞ্চ</div>
+  <a class="nav-cta" href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47">▶ দেখুন</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="hero-tag-dot"></span>বাংলা নাটক · ২০২৫</div>
+    <h1 class="hero-h">অন্ধকারের<em>আলো</em></h1>
+    <p class="hero-sub">ভালোবাসা, ত্যাগ আর সত্যের সন্ধানে এক মর্মস্পর্শী যাত্রার গল্প</p>
+    <div class="hero-btns">
+      <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="btn-watch">▶&nbsp; নাটকটি দেখুন</a>
+      <a href="#synopsis" class="btn-info">আরও জানুন ↓</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-v">৬</div><div class="stat-l">পর্ব</div></div>
+      <div class="stat"><div class="stat-v">HD</div><div class="stat-l">মান</div></div>
+      <div class="stat"><div class="stat-v">Free</div><div class="stat-l">দেখুন</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SYNOPSIS -->
+<div class="syn-bg">
+<div class="sec" id="synopsis">
+  <div class="sec-lbl">গল্পের কথা</div>
+  <h2 class="sec-h">যে আলো অন্ধকার থেকেই জন্মায়</h2>
+  <div class="poster">🎭</div>
+  <p class="syn-p">রাহেলা একজন তরুণ শিক্ষিকা যিনি জীবনের কঠিন বাস্তবতার মুখোমুখি হন। ছোট্ট একটি গ্রামে তিনি আবিষ্কার করেন লোভ, মিথ্যা আর ক্ষমতার কুৎসিত খেলা।</p>
+  <p class="syn-p">তার অদম্য মনোবল আর সত্যের প্রতি ভালোবাসা তাকে পথ দেখায় — অন্ধকারের ভেতর থেকেই জ্বলে ওঠে আলো।</p>
+  <div class="meta-row">
+    <div><span class="meta-k">পরিচালক</span><span class="meta-v">মোস্তফা কামাল</span></div>
+    <div><span class="meta-k">পর্ব সংখ্যা</span><span class="meta-v">৬ পর্ব</span></div>
+    <div><span class="meta-k">ধরন</span><span class="meta-v">সামাজিক নাটক</span></div>
+    <div><span class="meta-k">ভিডিও মান</span><span class="meta-v">HD</span></div>
+  </div>
+</div>
+</div>
+
+<!-- CAST -->
+<div class="cast-bg">
+<div class="sec" id="cast">
+  <div class="sec-lbl">শিল্পীরা</div>
+  <h2 class="sec-h">অভিনয়শিল্পী</h2>
+  <div class="cast-grid">
+    <div class="cc"><div class="cc-av">👩</div><div class="cc-name">সুমাইয়া শিরিন</div><div class="cc-role">রাহেলা</div></div>
+    <div class="cc"><div class="cc-av">👨</div><div class="cc-name">তাহসিন রহমান</div><div class="cc-role">আরিফ হোসেন</div></div>
+    <div class="cc"><div class="cc-av">👴</div><div class="cc-name">আবুল কাশেম</div><div class="cc-role">গ্রাম প্রধান</div></div>
+    <div class="cc"><div class="cc-av">👩‍🦳</div><div class="cc-name">ফরিদা খানম</div><div class="cc-role">রাহেলার মা</div></div>
+    <div class="cc"><div class="cc-av">🧒</div><div class="cc-name">রিয়াদ হাসান</div><div class="cc-role">ছোট মিলন</div></div>
+    <div class="cc"><div class="cc-av">🧑</div><div class="cc-name">নাফিসা আক্তার</div><div class="cc-role">সহকারী শিক্ষিকা</div></div>
+  </div>
+</div>
+</div>
+
+<!-- EPISODES -->
+<div class="ep-bg">
+<div class="sec" id="episodes">
+  <div class="sec-lbl">পর্বসমূহ</div>
+  <h2 class="sec-h">সব পর্ব দেখুন</h2>
+  <div class="ep-list">
+    <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="ep"><div class="ep-n">০১</div><div class="ep-inf"><div class="ep-t">নতুন সূচনা</div><div class="ep-d">রাহেলার প্রথম গ্রাম যাত্রা</div></div><div class="ep-dur">৪৫ মি</div></a>
+    <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="ep"><div class="ep-n">০২</div><div class="ep-inf"><div class="ep-t">বিশ্বাসঘাতকতা</div><div class="ep-d">বিশ্বস্তদের মুখোশ খুলে পড়ে</div></div><div class="ep-dur">৫০ মি</div></a>
+    <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="ep"><div class="ep-n">০৩</div><div class="ep-inf"><div class="ep-t">আরিফের পরিচয়</div><div class="ep-d">রহস্যময় মানুষের আগমন</div></div><div class="ep-dur">৪৮ মি</div></a>
+    <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="ep"><div class="ep-n">০৪</div><div class="ep-inf"><div class="ep-t">ক্ষমতার খেলা</div><div class="ep-d">গ্রাম প্রধানের আসল চেহারা</div></div><div class="ep-dur">৫২ মি</div></a>
+    <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="ep"><div class="ep-n">০৫</div><div class="ep-inf"><div class="ep-t">সত্যের মুখোমুখি</div><div class="ep-d">কঠিন সিদ্ধান্তের মুহূর্ত</div></div><div class="ep-dur">৫৫ মি</div></a>
+    <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="ep"><div class="ep-n">০৬</div><div class="ep-inf"><div class="ep-t">অন্ধকারের আলো</div><div class="ep-d">চূড়ান্ত পর্ব — সত্যের জয়</div></div><div class="ep-dur">৬০ মি</div></a>
+  </div>
+</div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final" id="watch">
+  <div class="sec-lbl">এখনই দেখুন</div>
+  <h2 class="sec-h">পুরো নাটকটি<br>বিনামূল্যে দেখুন</h2>
+  <p>হাজারো দর্শক মুগ্ধ হয়েছেন। আপনিও যোগ দিন।</p>
+  <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" class="btn-watch" style="max-width:300px;margin:0 auto">▶&nbsp; এখনই দেখুন</a>
+</div>
+
+<div class="ad-bar">স্পনসরড · বিজ্ঞাপন</div>
+<footer>
+  <div class="foot-logo">নাটকমঞ্চ</div>
+  <p>বাংলাদেশের সেরা নাটক সংগ্রহ · © ২০২৫</p>
+</footer>
+
+<!-- FLOATING BUTTON (hidden when popup is open) -->
+<button class="float" id="float-btn">
+  <div class="float-ic">▶</div>
+  পুরো নাটক দেখতে ক্লিক করুন
+</button>
+
+<!-- POPUP -->
+<div id="rp">
+  <div class="rp-wrap">
+    <div class="rp-line"></div>
+    <div class="rp-card">
+
+      <div class="rp-hdr">
+        <div class="rp-brand">
+          <div class="rp-dot"></div>
+          <span class="rp-bname">নাটকমঞ্চ</span>
+        </div>
+        <div class="rp-live"><div class="rp-ldot"></div>লাইভ</div>
+      </div>
+
+      <div class="rp-show">
+        <div class="rp-thumb">🎬</div>
+        <div>
+          <div class="rp-tag">বাংলা নাটক · ২০২৫</div>
+          <div class="rp-title">অন্ধকারের আলো</div>
+          <div class="rp-meta">৬ পর্ব · HD · বিনামূল্যে</div>
+        </div>
+      </div>
+
+      <div class="rp-prog">
+        <div class="rp-prow">
+          <div><span class="rp-pnum" id="rpn">0</span><span class="rp-psym">%</span></div>
+          <div class="rp-pmsg" id="rpm">সার্ভার সংযোগ হচ্ছে…</div>
+        </div>
+        <div class="rp-track"><div class="rp-fill" id="rpf"></div></div>
+        <div class="rp-steps">
+          <div class="rs done" id="rs0"><div class="rs-node">✓</div><div class="rs-lbl">সংযোগ<br>যাচাই</div></div>
+          <div class="rs-line done"></div>
+          <div class="rs now" id="rs1"><div class="rs-node" id="rs1n">2</div><div class="rs-lbl">ভিডিও<br>লোড</div></div>
+          <div class="rs-line" id="rl1"></div>
+          <div class="rs" id="rs2"><div class="rs-node" id="rs2n">3</div><div class="rs-lbl">প্লেয়ার<br>চালু</div></div>
+        </div>
+      </div>
+
+      <div class="rp-cta">
+        <button class="rp-btn" id="rp-btn">
+          পুরো নাটক দেখতে ক্লিক করুন
+          <div class="rp-btn-ic">▶</div>
+        </button>
+        <div class="rp-note">স্বয়ংক্রিয় রিডাইরেক্ট সক্রিয়</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var U='https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47';
+  var started=false;
+
+  function go(){location.href=U}
+
+  function start(){
+    if(started)return;started=true;
+    document.getElementById('float-btn').style.display='none';
+    var ov=document.getElementById('rp');
+    var rpf=document.getElementById('rpf');
+    var rpn=document.getElementById('rpn');
+    var rpm=document.getElementById('rpm');
+    var rs1=document.getElementById('rs1'),rs1n=document.getElementById('rs1n');
+    var rs2=document.getElementById('rs2'),rs2n=document.getElementById('rs2n');
+    var rl1=document.getElementById('rl1');
+    ov.classList.add('on');
+
+    var t0=null,DUR=3000;
+    var MSG=['সার্ভার সংযোগ হচ্ছে…','ভিডিও লোড হচ্ছে…','প্লেয়ার প্রস্তুত…'];
+
+    function frame(ts){
+      if(!t0)t0=ts;
+      var p=Math.min((ts-t0)/DUR,1);
+      // ease out quad
+      var e=1-(1-p)*(1-p);
+      var pct=Math.round(e*100);
+      rpf.style.width=pct+'%';
+      rpn.textContent=pct;
+      if(pct<33){rpm.textContent=MSG[0]}
+      else if(pct<66){
+        rpm.textContent=MSG[1];
+        if(rs1.className!='rs done'){
+          rs1.className='rs done';rs1n.textContent='✓';
+          rl1.className='rs-line done';rs2.className='rs now';
+        }
+      } else {
+        rpm.textContent=MSG[2];
+      }
+      if(p<1){requestAnimationFrame(frame)}
+      else{
+        rs2.className='rs done';rs2n.textContent='✓';
+        setTimeout(go,120);
+      }
+    }
+    requestAnimationFrame(frame);
+    document.getElementById('rp-btn').onclick=go;
+  }
+
+  // floating button
+  document.getElementById('float-btn').onclick=start;
+
+  // all links
+  document.querySelectorAll('a[href="'+U+'"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();start()});
+  });
+
+  // auto on load
+  if(document.readyState==='complete')start();
+  else window.addEventListener('load',start);
+})();
+</script>
+</body>
+</html>
